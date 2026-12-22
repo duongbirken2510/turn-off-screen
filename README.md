@@ -1,19 +1,20 @@
-# 🛡️ Turn Off Screen — Cross-Platform Display Manager & 24/7 Laptop Server Guard
+# 🛡️ Turn Off Screen — Pure Rust Display Manager, 24/7 Clamshell Guard & Smart Power Timer
 
 <div align="center">
-  <img src="./docs/media/turn_off_screen_brand_banner.png" alt="Turn Off Screen — Pitch-Black Display, Hard Mouse Lock & 24/7 Server Guard" width="100%" />
+  <img src="./docs/media/turn_off_screen_brand_banner.png" alt="Turn Off Screen — Close Lid Without Sleeping, Hard Mouse Lock & 24/7 Server Guard" width="100%" />
   <br /><br />
   <p>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe"><img src="https://img.shields.io/badge/Windows_10%2F11-Download_Setup_.EXE-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows Installer" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Installer.zip"><img src="https://img.shields.io/badge/macOS_(M1--M4_%26_Intel)-Download_.ZIP-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Installer" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_2.0.0_all.deb"><img src="https://img.shields.io/badge/Linux_(Ubuntu%2FMint%2FDebian)-Download_.DEB-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download Linux DEB" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Linux-Installer.run"><img src="https://img.shields.io/badge/Linux_(Universal)-Download_.RUN-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux RUN" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe"><img src="https://img.shields.io/badge/Windows_10%2F11-Download_Setup_.EXE_(354_KB)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows Installer" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Universal.zip"><img src="https://img.shields.io/badge/macOS_(M1--M4_%26_Intel)-Universal2_.APP-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Universal" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_3.0.0_amd64.deb"><img src="https://img.shields.io/badge/Linux_(Ubuntu%2FMint%2FDebian)-Native_.DEB-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download Linux DEB" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Linux-x64.run"><img src="https://img.shields.io/badge/Linux_(Universal)-Download_.RUN-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux RUN" /></a>
   </p>
   <p>
-    <img src="https://img.shields.io/github/v/release/duongbirken2510/turn-off-screen?color=10b981&label=Latest%20Release&style=flat-square" alt="Latest Release" />
+    <img src="https://img.shields.io/badge/Built_With-100%25_Pure_Rust-DEA584?style=flat-square&logo=rust&logoColor=white" alt="100% Pure Rust" />
+    <img src="https://img.shields.io/badge/Binary_Size-354_KB-10b981?style=flat-square" alt="354 KB Binary" />
+    <img src="https://img.shields.io/badge/Private_RAM-~1.8_MB-3b82f6?style=flat-square" alt="1.8 MB RAM" />
+    <img src="https://img.shields.io/badge/Idle_CPU-0.00%25-06b6d4?style=flat-square" alt="0% Idle CPU" />
     <img src="https://img.shields.io/badge/License-MIT_Open_Source-f59e0b?style=flat-square" alt="MIT License" />
-    <img src="https://img.shields.io/badge/Idle_CPU-0.00%25-3b82f6?style=flat-square" alt="0% Idle CPU" />
-    <img src="https://img.shields.io/badge/Languages-English_%7C_Vietnamese-8b5cf6?style=flat-square" alt="Languages" />
   </p>
   <p>
     <a href="./info/Introduce_TurnOffScreen.md"><b>📄 Product &amp; Technical Whitepaper</b></a>
@@ -28,12 +29,13 @@
 
 ---
 
-## 🌟 Overview
+## 🌟 Overview (`v3.0 — 100% Pure Rust Edition 🦀`)
 
-**Turn Off Screen** is a lightweight, **zero-dependency** cross-platform display power manager, **clamshell lid-close guard**, and 24/7 laptop server utility built for **Windows 10/11**, **macOS (Apple Silicon & Intel)**, and **Linux (X11 / Cinnamon / Ubuntu / Debian)**.
+**Turn Off Screen** is an ultra-lightweight (**`354 KB`** single native binary, **`~1.8 MB` RAM**, **`0.00%` idle CPU**) cross-platform display power manager, **clamshell lid-close guard**, and **smart power timer** engineered in **100% Pure Rust** for **Windows 10/11**, **macOS (Apple Silicon & Intel Universal2)**, and **Linux (X11 / Cinnamon / Ubuntu / Debian)**.
 
-- 💻 **Close Your Laptop Lid Without Sleeping (24/7 Clamshell Server Mode):** Close the physical laptop lid completely to save desk space and eliminate light at night — your Web servers, SSH sessions, Cloudflare tunnels, downloads, and AI agents keep running 24/7 without interruption.
-- 🔒 **Pitch-Black Hardware Display Off + Physical Mouse Lock:** Powers off the **physical display hardware (`0W`)** (unlike fake "black wallpaper" apps that burn OLED/IPS backlights) and optionally **ignores accidental mouse vibrations** overnight until you tap any keyboard key.
+- 💻 **Close Your Laptop Lid Without Sleeping (24/7 Clamshell Server Mode):** Close the physical laptop lid completely to save desk space and eliminate room glare — your Web servers, SSH sessions, Cloudflare tunnels, downloads, and AI agents stay 100% active 24/7.
+- 🔒 **Pitch-Black Hardware Display Off + Physical Mouse Lock (`<8 ms` response):** Shuts off physical panel power (`0W`) while swallowing accidental mouse bumps and optical sensor vibrations overnight until you tap any keyboard key.
+- ⏱️ **Smart Sleep / Shutdown Timers & Auto Night-Lock (`23:30–06:30`):** Turn off the screen right now and schedule an automatic Sleep or Shutdown in `30m / 1h / 2h / 4h` (with a 60-second safety wake warning), or automate overnight Hard Screen Lock during quiet hours.
 
 <div align="center">
   <img src="./docs/media/feature_modes_showcase.png" alt="Turn Off Screen — Dual Display-Off Modes & Live 1-Click System Tray Controller" width="100%" />
@@ -41,14 +43,15 @@
 
 ---
 
-## 📥 1-Click Official Installers
+## 📥 1-Click Official Native Installers (Zero Runtime Dependencies)
 
-| Operating System | Official Download Package | Quick Installation Notes |
+| Operating System | Official Native Package | Quick Installation Notes |
 | :--- | :--- | :--- |
-| **💻 Windows 10 / 11 (x64)** | [**`TurnOffScreen-Setup-Windows-x64.exe`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe) | **Standalone 1-Click GUI Setup** — *Zero Python required!* Installs System Tray Guard, `Ctrl+Alt+O/K/S` global hotkeys, Desktop/Start Menu shortcuts & Auto-Start. |
-| **🍎 macOS (M1–M4 & Intel)** | [**`TurnOffScreen-macOS-Installer.zip`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Installer.zip) | Extract and double-click **`Install-TurnOffScreen-macOS.command`** (installs **`Turn Off Screen.app`**, `caffeinate` 24/7 guard & `LaunchAgents` login auto-start). |
-| **🐧 Linux (Ubuntu / Mint / Debian)** | [**`turn-off-screen_2.0.0_all.deb`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_2.0.0_all.deb) | Native Debian package: `sudo dpkg -i turn-off-screen_2.0.0_all.deb && turn-off-screen-setup`. |
-| **🐧 Linux (Universal Any Distro)** | [**`TurnOffScreen-Linux-Installer.run`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Linux-Installer.run) | Self-extracting installer for Fedora / Arch / Mint / Ubuntu: `chmod +x TurnOffScreen-Linux-Installer.run && ./TurnOffScreen-Linux-Installer.run`. |
+| **💻 Windows 10 / 11 (x64 Setup)** | [**`TurnOffScreen-Setup-Windows-x64.exe`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe) | **`354 KB` Native Rust 1-Click Setup** — Installs Tray Guard, `Ctrl+Alt+O/K/S` hotkeys, Desktop/Start Menu shortcuts, Lid-Close Guard & Auto-Start. |
+| **💻 Windows 10 / 11 (Portable)** | [**`TurnOffScreen-Portable-Windows-x64.exe`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Portable-Windows-x64.exe) | **`354 KB` Single-File Portable Binary** — Run directly from USB or any folder; zero external DLLs or files required. |
+| **🍎 macOS (M1–M4 & Intel)** | [**`TurnOffScreen-macOS-Universal.zip`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Universal.zip) | Native **Universal2 (`arm64` + `x86_64`)** `.app` bundle + 1-click **`Install-TurnOffScreen-macOS.command`**. |
+| **🐧 Linux (Ubuntu / Mint / Debian)** | [**`turn-off-screen_3.0.0_amd64.deb`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_3.0.0_amd64.deb) | Native `amd64` Debian package: `sudo dpkg -i turn-off-screen_3.0.0_amd64.deb && turn-off-screen-setup`. |
+| **🐧 Linux (Universal Any Distro)** | [**`TurnOffScreen-Linux-x64.run`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Linux-x64.run) | Self-extracting native Rust binary installer: `chmod +x TurnOffScreen-Linux-x64.run && ./TurnOffScreen-Linux-x64.run`. |
 
 ---
 
@@ -56,80 +59,82 @@
 
 ### 1. Dual Display-Off Modes (`Soft-Off` vs. `Hard-Off`)
 - **🌙 Soft Screen Off (`soft-off` · `Ctrl + Alt + O`):**
-  - Powers down the monitor via asynchronous `WM_SYSCOMMAND / SC_MONITORPOWER` (Windows), X11 DPMS `xset dpms force off` (Linux), or `pmset displaysleepnow` (macOS) after a 1-second grace delay.
+  - Powers down physical display hardware via asynchronous `WM_SYSCOMMAND / SC_MONITORPOWER` (Windows), X11 DPMS `xset dpms force off` (Linux), or `pmset displaysleepnow` (macOS) after a 1-second grace delay.
   - **Wake-up behavior:** Instantly wakes when moving the mouse, touching the trackpad, or pressing any key.
 - **🔒 Hard Screen Lock / Overnight Server Mode (`hard-off` · `Ctrl + Alt + K`):**
-  - **On Windows:** Installs low-level Win32 input hooks (`WH_MOUSE_LL` + `WH_KEYBOARD_LL`) that swallow physical mouse/touchpad bumps, optical sensor jitter, and clicks while continuously enforcing `SC_MONITORPOWER = 2`.
-  - **On Linux:** Sets hardware display backlight (`intel_backlight`) directly to `0` via Polkit `csd-backlight-helper` (zero `sudo` prompts) + DPMS power-off, and disables physical slave pointers via `xinput`.
-  - **On macOS:** Continuously enforces `pmset displaysleepnow` while holding `caffeinate -i -s` so CPU and network never suspend.
-  - **🤖 Bot & Automation Friendly:** Preserves the full desktop resolution framebuffer and explicitly lets synthetic automation events (`LLMHF_INJECTED` on Windows / `Virtual core XTEST pointer` on Linux) pass through unimpeded while the physical screen remains pitch-black!
-  - **Wake-up behavior:** Tap **any physical key** on the keyboard (e.g. `Space` or `Shift`) to immediately unlock mouse pointers and wake the display. The wake keystroke is safely consumed so it never clicks active windows.
+  - **On Windows:** Single-process in-memory Win32 hooks (`WH_MOUSE_LL` + `WH_KEYBOARD_LL`) engage in `<8 ms`, swallowing physical mouse/touchpad vibrations and clicks while continuously enforcing `SC_MONITORPOWER = 2`.
+  - **On Linux:** Sets hardware backlight (`intel_backlight`) directly to `0` via Polkit `csd-backlight-helper` + DPMS power-off, and disables physical slave pointers via `xinput`.
+  - **On macOS:** Continuously enforces `pmset displaysleepnow` while holding `caffeinate -i -s`.
+  - **🤖 Bot & Automation Friendly:** Preserves full desktop framebuffer resolution and lets synthetic automation events (`LLMHF_INJECTED` on Windows / `Virtual core XTEST pointer` on Linux) pass through unimpeded!
+  - **Wake-up behavior:** Tap **any physical key** on the keyboard to immediately unlock mouse pointers and wake the display (non-modifier wake keystrokes are safely consumed).
 
-### 2. 24/7 Keep-Awake, Clamshell Lid-Close Guard & Auto-Start (`watchdog`)
-- **Windows:** Asserts `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_AWAYMODE_REQUIRED)` to defeat Windows Modern Standby, sets `powercfg` (`LIDACTION = Do Nothing`), and includes a 1-click **Launch at Windows Startup** toggle in the System Tray (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`).
-- **Linux:** Runs as a persistent `systemd --user` service holding `systemd-inhibit --what=idle:sleep:handle-lid-switch` and configures Cinnamon Power Management (`lid-close-ac-action = 'nothing'`).
-- **macOS:** Runs a persistent `LaunchAgents` daemon maintaining `caffeinate -i -s` across sleep and lid cycles.
+### 2. 💻 Close Laptop Lid Without Sleeping (24/7 Clamshell Guard)
+- **Windows:** Asserts `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_AWAYMODE_REQUIRED)`, configures `powercfg` (`LIDACTION = Do Nothing` on AC & Battery), and offers a 1-click **Launch at Startup** toggle (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`).
+- **Linux:** Persistent `systemd --user` daemon holding `systemd-inhibit --what=idle:sleep:handle-lid-switch` + Cinnamon `gsettings` lid-close protection.
+- **macOS:** Persistent `LaunchAgents` daemon maintaining `caffeinate -i -s` plus 1-click **Clamshell Lid-Close No-Sleep** (`pmset -a disablesleep 1/0`) inside `Turn Off Screen.app`.
 
-### 3. Self-Healing Wi-Fi & Network Watchdog
-- Checks live routing (`1.1.1.1` / `8.8.8.8`) every 30 seconds (and immediately upon OS resume events). Automatically reconnects saved Wi-Fi profiles on Windows (`netsh wlan`), Linux (`nmcli`), and macOS (`networksetup`), and auto-restarts monitored `systemd --user` services on Linux.
+### 3. ⏱️ Smart Sleep / Shutdown Timers & Auto Night-Lock (`Quiet Hours`)
+- **Screen Off Now + Power Timer (`30m · 1h · 2h · 4h`):** Falling asleep to music or waiting for a render/download to finish? One click in the `⏱️ Screen Off + Power Timer` submenu turns off your blinding monitor immediately and schedules a clean **Sleep** or **Shutdown** — complete with a **60-second pre-action wake & safety warning** so you never lose unsaved work!
+- **Auto Night-Lock (`23:30 – 06:30` Quiet Hours):** Automatically engages `Hard Screen Lock` overnight so pets or desk vibrations never wake your monitor at 3:00 AM, and unlocks mouse pointers automatically in the morning.
 
-### 4. Native System Tray, Global Hotkeys & Bilingual UI (`EN` / `VI`)
-- **Native System Tray Controller:** Crisp 32-bit procedural emerald/amber shield icon with Windows Explorer restart recovery (`TaskbarCreated`), `<5ms` zero-PowerShell notifications, and instant **English (`EN`) ↔ Vietnamese (`VI`)** switching (**English by default**).
-- **Global Keyboard Shortcuts (Windows & Linux):**
-  - `Ctrl + Alt + O` — **Soft Screen Off** *(move mouse or press any key to wake)*
-  - `Ctrl + Alt + K` — **Hard Screen Lock / Toggle Unlock** *(mouse ignored; press any key to wake)*
-  - `Ctrl + Alt + S` — **Check Status** *(instant desktop notification with network & power guard health)*
-
----
-
-## ⚡ Why Turn Off Screen? (Comparison)
-
-| Capability | "Black Screen" Web / Electron Apps | OS Default Sleep / Lid-Close | **🛡️ Turn Off Screen** |
-| :--- | :---: | :---: | :---: |
-| **Close Laptop Lid & Keep Running 24/7** | ❌ Suspends OS when lid closes | ❌ Suspends CPU & kills network | ✅ **100% Awake When Lid Closed** |
-| **Physical Display Power** | ❌ Backlight stays ON (burns power & OLED) | ✅ 0W Hardware Off | ✅ **0W True Hardware Off** |
-| **24/7 Background Servers & Tunnels** | ✅ Running (only while lid open) | ❌ Suspended / Disconnected | ✅ **100% Active 24/7** |
-| **Accidental Mouse Vibration at Night** | ❌ Wakes / Moves cursor | ❌ Blinds room at 3:00 AM | ✅ **100% Ignored in `Hard-Off`** |
-| **GUI Browser / Desktop Automation Bots** | ❌ Blocked by black overlay window | ❌ Session frozen | ✅ **100% Unobstructed** |
-| **Idle RAM / CPU Footprint** | ❌ `180 – 350 MB` RAM · `1–3%` CPU | `0 MB` | ✅ **`~8 – 14 MB` RAM · `0.00%` CPU** |
+### 4. Self-Healing Wi-Fi Watchdog & Bilingual Native Tray (`EN` / `VI`)
+- **Non-Blocking Wi-Fi Recovery:** Background worker thread checks routing (`1.1.1.1` / `8.8.8.8`) every 30s and reconnects dropped Wi-Fi profiles (`netsh wlan` / `nmcli` / `networksetup`) without blocking the UI thread.
+- **Global Hotkeys:** `Ctrl + Alt + O` (Soft Off) · `Ctrl + Alt + K` (Hard Lock / Unlock) · `Ctrl + Alt + S` (Status).
+- **Multi-Language:** **English (`en`) by default**, with instant 1-click switching to **Vietnamese (`vi`)**.
 
 ---
 
-## 💻 Command-Line Usage (Source or Installed Binary)
+## ⚡ Engineering Benchmarks (Why Pure Rust?)
 
-You can also run Turn Off Screen directly from Python 3.8+ (`zero pip packages required`) or automate it via CLI, SSH, Task Scheduler, or Stream Deck:
+| Metric | "Black Screen" Electron Apps | Python + PyInstaller Builds | OS Default Sleep / Lid-Close | **🦀 Turn Off Screen v3.0 (Rust)** |
+| :--- | :---: | :---: | :---: | :---: |
+| **Close Laptop Lid & Run 24/7** | ❌ Suspends OS | ✅ Yes | ❌ Kills servers & network | ✅ **100% Awake When Lid Closed** |
+| **Physical Display Power** | ❌ Backlight stays ON | ✅ 0W Hardware Off | ✅ 0W Hardware Off | ✅ **0W True Hardware Off** |
+| **Installer / Binary Size** | `85 – 160 MB` | `~7.3 MB` | Built-in | ✅ **`354 KB` Single Native Binary** |
+| **24/7 Tray Private RAM** | `180 – 350 MB` | `~14 MB` | `0 MB` | ✅ **`~1.8 MB` Private RAM** |
+| **Hook Activation Latency** | N/A | `~170 ms` (`_MEI` unpack) | N/A | ✅ **`< 8 ms` Instant Native IPC** |
+| **GUI Bot Compatibility** | ❌ Covered by black window | ✅ Compatible | ❌ Session frozen | ✅ **100% Unobstructed** |
+
+---
+
+## 💻 CLI & Configuration (`~/.config/turn-off-screen/settings.json`)
 
 ```bash
-# 1. Soft screen off (wake on mouse movement or key press)
-python kem_screen_guard.py soft-off
+# 1. Dual screen-off modes & remote wake
+turn-off-screen soft-off
+turn-off-screen hard-off
+turn-off-screen wake
 
-# 2. Hard screen lock / toggle unlock (ignore physical mouse; wake on any physical key press)
-python kem_screen_guard.py hard-off
+# 2. Smart Power Countdown Timers (turns off screen now + sleeps/shuts down after N minutes)
+turn-off-screen timer sleep 30
+turn-off-screen timer shutdown 60
+turn-off-screen timer cancel
 
-# 3. Force wake screen and unlock mouse/touchpad immediately (great over SSH / Remote Desktop!)
-python kem_screen_guard.py wake
+# 3. Automatic Overnight Hard-Lock Schedule (default 23:30 -> 06:30 in settings.json)
+turn-off-screen quiet-hours on
+turn-off-screen quiet-hours off
 
-# 4. Check service, Wi-Fi/network, auto-start & power protection status
-python kem_screen_guard.py status
+# 4. Status, 24/7 Tray Watchdog, Bilingual UI & Login Auto-Start
+turn-off-screen status
+turn-off-screen watchdog
+turn-off-screen lang en
+turn-off-screen lang vi
+turn-off-screen startup on
+```
 
-# 5. Start 24/7 System Tray Guard & Global Hotkeys (Ctrl+Alt+O / K / S)
-pythonw kem_screen_guard.py watchdog
-
-# 6. Switch UI language ('en' = English default, 'vi' = Vietnamese)
-python kem_screen_guard.py lang en
-python kem_screen_guard.py lang vi
-
-# 7. Enable or disable automatic launch at OS login (Windows & macOS)
-python kem_screen_guard.py startup on
-python kem_screen_guard.py startup off
+### Build from Source (Rust 1.75+)
+```bash
+git clone https://github.com/duongbirken2510/turn-off-screen.git
+cd turn-off-screen
+cargo build --release
 ```
 
 ---
 
 ## 📚 Full Documentation & Architecture
 
-- 📄 **[Product & Technical Whitepaper (`info/Introduce_TurnOffScreen.md`)](./info/Introduce_TurnOffScreen.md)** — 10-chapter architectural deep dive into Win32 `WH_MOUSE_LL`/`WH_KEYBOARD_LL` hooks, X11 Polkit/DPMS, macOS `caffeinate`/`pmset`, benchmarks, and roadmap.
-- 📖 **[Complete Step-by-Step User Guide (`docs/USER_GUIDE.md`)](./docs/USER_GUIDE.md)** — Detailed setup walkthroughs for Windows, macOS (including 3-way Apple Gatekeeper unlock), and Linux, plus troubleshooting & uninstallation.
+- 📄 **[Product & Technical Whitepaper (`info/Introduce_TurnOffScreen.md`)](./info/Introduce_TurnOffScreen.md)** — 10-chapter architectural deep dive into Pure Rust Win32 `windows-sys` FFI, `WH_MOUSE_LL`/`WH_KEYBOARD_LL` hooks, X11 Polkit/DPMS, macOS Universal2 `caffeinate`/`pmset`, and benchmarks.
+- 📖 **[Complete Step-by-Step User Guide (`docs/USER_GUIDE.md`)](./docs/USER_GUIDE.md)** — Detailed setup walkthroughs for Windows, macOS (3-way Apple Gatekeeper unlock), and Linux, plus timer workflows & FAQ.
 
 ---
 

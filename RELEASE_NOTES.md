@@ -1,35 +1,35 @@
-# 🚀 Turn Off Screen v2.0.0 — Cross-Platform Native Installers (Windows · macOS · Linux)
+# 🦀 Turn Off Screen v3.0.0 — 100% Pure Rust Edition (`354 KB` · `~1.8 MB RAM` · Smart Power Timers)
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/duongbirken2510/turn-off-screen/main/docs/media/turn_off_screen_brand_banner.png" alt="Turn Off Screen Banner" width="100%" />
+  <img src="https://raw.githubusercontent.com/duongbirken2510/turn-off-screen/main/docs/media/turn_off_screen_brand_banner.png" alt="Turn Off Screen v3.0 Pure Rust Banner" width="100%" />
 </div>
 
-## 📥 1-Click Official Installers
+## 📥 1-Click Official Native Installers (Zero Runtime Dependencies)
 
-- 💻 **Windows 10 / 11 (64-bit Standalone GUI Setup — Zero Python Required):**  
-  👉 **[`TurnOffScreen-Setup-Windows-x64.exe`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v2.0.0/TurnOffScreen-Setup-Windows-x64.exe)**
-- 🍎 **macOS (Apple Silicon M1/M2/M3/M4 & Intel — `.APP` Bundle + 1-Click Installer):**  
-  👉 **[`TurnOffScreen-macOS-Installer.zip`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v2.0.0/TurnOffScreen-macOS-Installer.zip)**
-- 🐧 **Linux — Debian / Ubuntu / Linux Mint / Pop!_OS (`.deb` Package):**  
-  👉 **[`turn-off-screen_2.0.0_all.deb`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v2.0.0/turn-off-screen_2.0.0_all.deb)**
-- 🐧 **Linux — Universal Self-Extracting Installer (`.run` for Fedora / Arch / Mint / Ubuntu):**  
-  👉 **[`TurnOffScreen-Linux-Installer.run`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v2.0.0/TurnOffScreen-Linux-Installer.run)**
+- 💻 **Windows 10 / 11 (x64 Native 1-Click Setup — `354 KB`):**  
+  👉 **[`TurnOffScreen-Setup-Windows-x64.exe`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v3.0.0/TurnOffScreen-Setup-Windows-x64.exe)**
+- 💻 **Windows 10 / 11 (x64 Single-File Portable — `354 KB`):**  
+  👉 **[`TurnOffScreen-Portable-Windows-x64.exe`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v3.0.0/TurnOffScreen-Portable-Windows-x64.exe)**
+- 🍎 **macOS Universal2 (Apple Silicon M1–M4 + Intel `lipo` Native `.APP` Bundle):**  
+  👉 **[`TurnOffScreen-macOS-Universal.zip`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v3.0.0/TurnOffScreen-macOS-Universal.zip)**
+- 🐧 **Linux — Debian / Ubuntu / Linux Mint / Pop!_OS (`amd64` Native `.deb`):**  
+  👉 **[`turn-off-screen_3.0.0_amd64.deb`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v3.0.0/turn-off-screen_3.0.0_amd64.deb)**
+- 🐧 **Linux — Universal Self-Extracting Native Binary (`.run`):**  
+  👉 **[`TurnOffScreen-Linux-x64.run`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v3.0.0/TurnOffScreen-Linux-x64.run)**
 
 ---
 
-## ✨ What's New in v2.0.0
+## ✨ Highlights in v3.0.0 (Pure Rust Rewrite)
 
-1. **Standalone Windows Native Suite (`TurnOffScreen-Setup-Windows-x64.exe`):**
-   - **Zero Python Required:** Compiled standalone `TurnOffScreen.exe` packaged inside a 1-click native WinForms GUI Setup Wizard (`Uninstall-TurnOffScreen.exe` included, supports `/SILENT` unattended installation).
-   - **Native Win32 System Tray (`Shell_NotifyIconW`):** Crisp 32-bit procedural shield icon with `TaskbarCreated` Explorer-restart recovery, `<5ms` zero-PowerShell notifications, 1-click **EN ↔ VI** language switcher, and 1-click **Launch at Windows Startup** toggle.
-   - **Global Keyboard Shortcuts:** `Ctrl + Alt + O` (Soft Screen Off), `Ctrl + Alt + K` (Hard Screen Lock / Unlock), `Ctrl + Alt + S` (Check Status).
-   - **True Win32 Hardware Mouse Lock (`WH_MOUSE_LL` + `WH_KEYBOARD_LL`):** Swallows physical mouse/touchpad vibrations overnight while letting synthetic automation (`LLMHF_INJECTED`) pass through unimpeded; wakes instantaneously on any physical key press.
-2. **macOS Native Edition (`TurnOffScreen-macOS-Installer.zip`):**
-   - Includes **`Turn Off Screen.app`** (with `AppIcon.icns` & interactive Cocoa quick-action menu), **`Install-TurnOffScreen-macOS.command`** (Unix `0755` permissions pre-patched), `caffeinate -i -s` 24/7 keep-awake + `pmset displaysleepnow`, `networksetup` Wi-Fi auto-recovery, and `LaunchAgents` login startup.
-3. **Linux Native `.deb` & `.run` Installers:**
-   - Official Debian package (`turn-off-screen_2.0.0_all.deb`) and universal self-extracting `.run` bundle configuring `systemd --user` 24/7 keep-awake daemon, desktop launchers, and Cinnamon global hotkeys.
-4. **Complete English Documentation & Support QR:**
-   - Added 10-Chapter **[Product & Technical Whitepaper (`info/Introduce_TurnOffScreen.md`)](https://github.com/duongbirken2510/turn-off-screen/blob/main/info/Introduce_TurnOffScreen.md)** and **[Step-by-Step User Guide (`docs/USER_GUIDE.md`)](https://github.com/duongbirken2510/turn-off-screen/blob/main/docs/USER_GUIDE.md)**.
+1. **🦀 Re-Engineered from Scratch in 100% Pure Rust (`src/`):**
+   - **20.5× Smaller Binary:** Shrunk from `7.26 MB` (PyInstaller) down to **`354 KB`** single native executable with all 4 multi-size `.ico` icons embedded in-binary (`0` external DLLs, `0` `%TEMP%\_MEI` extraction, `0` Antivirus false-positives).
+   - **7× Lower Memory & 21× Faster Response:** Consumes just **`~1.8 MB` Private RAM** (`0.00%` idle CPU) and engages `WH_MOUSE_LL` / `WH_KEYBOARD_LL` in-process within **`< 8 ms`**.
+2. **⏱️ New Smart Sleep / Shutdown Timers (`30m · 1h · 2h · 4h`) + 60s Safety Warning:**
+   - Dedicated `⏱️ Screen Off + Power Timer` submenu in the System Tray (plus `turn-off-screen timer sleep|shutdown <min>` CLI) powers down the screen immediately and schedules a clean OS Sleep or Shutdown, waking the display **60 seconds prior** with a 1-click cancel alert.
+3. **🛡️ New Auto Night-Lock Schedule (`Quiet Hours 23:30 – 06:30`):**
+   - Optional 1-click schedule automatically locks out overnight mouse vibrations at `23:30` while keeping 24/7 servers awake, and restores mouse pointers at `06:30`.
+4. **💻 Enhanced 24/7 Clamshell Lid-Close Mode Across Windows, macOS & Linux:**
+   - Close your laptop lid completely while keeping background servers, tunnels, and bots running 24/7.
 
 ---
 

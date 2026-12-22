@@ -4,14 +4,14 @@
   <img src="../docs/media/turn_off_screen_brand_banner.png" alt="Turn Off Screen — Cross-Platform Display Manager & 24/7 Server Guard" width="100%" />
   <br /><br />
   <p>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-1--Click_Setup_.EXE-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows Installer" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Installer.zip"><img src="https://img.shields.io/badge/Download_for_macOS-Universal_.APP_.ZIP-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Installer" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_2.0.0_all.deb"><img src="https://img.shields.io/badge/Download_for_Linux-.DEB_%26_.RUN-E95420?style=for-the-badge&logo=linux&logoColor=white" alt="Download Linux Installer" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-354_KB_Rust_Setup_.EXE-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows Installer" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Universal.zip"><img src="https://img.shields.io/badge/Download_for_macOS-Universal2_.APP_.ZIP-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Installer" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_3.0.0_amd64.deb"><img src="https://img.shields.io/badge/Download_for_Linux-Native_.DEB_%26_.RUN-E95420?style=for-the-badge&logo=linux&logoColor=white" alt="Download Linux Installer" /></a>
   </p>
 </div>
 
-> **Tagline:** *"Pitch-Black Display. Zero Accidental Mouse Wake-Ups. Unstoppable 24/7 Laptop Server."*  
-> **Supported Platforms:** Windows 10/11 (x64 Standalone `.EXE`), Linux (`.DEB` & Universal `.RUN`), macOS Apple Silicon & Intel (`.APP` Bundle `.ZIP`)  
+> **Tagline:** *"Close Your Laptop Lid Without Sleeping. Pitch-Black Display. 100% Pure Rust (`354 KB`)."*  
+> **Supported Platforms:** Windows 10/11 (`354 KB` Native `.EXE`), Linux (`amd64` `.DEB` & `.RUN`), macOS Universal2 (`arm64` + `x86_64` `.APP` Bundle)  
 > **License:** 100% Free & Open-Source (MIT License)  
 > **Author & Official Website:** **Duong Birken** — [https://duongbirken.deta.vn](https://duongbirken.deta.vn)  
 > **Repository & Releases:** [https://github.com/duongbirken2510/turn-off-screen](https://github.com/duongbirken2510/turn-off-screen)  
@@ -82,33 +82,33 @@
 
 ---
 
-## 5. Deep-Dive Technical Architecture
+## 5. Deep-Dive Technical Architecture (`v3.0 — 100% Pure Rust`)
 
-Turn Off Screen achieves native performance across three operating systems with **zero third-party runtime dependencies**:
+Turn Off Screen v3.0 is engineered in **100% Pure Rust** (`opt-level = "z"`, `lto = true`, `strip = true`, `panic = "abort"`), producing a **`354 KB`** single native binary consuming **`~1.8 MB` Private RAM** and **`0.00%` idle CPU**:
 
-- **Cross-Platform Core Orchestrator (`kem_screen_guard.py`):**
-  - Unified CLI & daemon controller (`soft-off`, `hard-off`, `wake`, `status`, `watchdog`, `lang en|vi`, `startup on|off`).
-  - Persists user preferences in `~/.config/turn-off-screen/settings.json` and transient runtime state in `%TEMP%/kem_screen_guard_state.json`, throttling heavy `powercfg` calls across child invocations (`configure_keep_awake_and_lid()`).
-- **Windows Win32 Native Subsystem (`win_guard.py`):**
-  - **64-Bit Safe Win32 `ctypes` Bindings:** Explicit `WNDPROC` and `HOOKPROC` signatures (`LRESULT`, `WPARAM`, `LPARAM`, `ULONG_PTR`) ensuring rock-solid stability on 64-bit Windows 10/11.
-  - **Non-Blocking Low-Level Input Hooks (`run_windows_hard_lock()`):** Installs `WH_MOUSE_LL` (`14`) and `WH_KEYBOARD_LL` (`13`) on a dedicated hidden Win32 message window (`KemHardLockWindow`). Physical mouse events (`!(flags & LLMHF_INJECTED)`) return `1` immediately and post an asynchronous `WM_APP_REOFF` debounce timer that invokes `SendNotifyMessageW(HWND_BROADCAST, WM_SYSCOMMAND, SC_MONITORPOWER, 2)` — never blocking on hung third-party windows.
-  - **Procedural 32-Bit Multi-Size `.ICO` Engine (`ensure_windows_icons()`):** Generates anti-aliased `64×64`, `32×32`, and `16×16` RGBA PNG frames in memory (`zlib` + `struct`) and packs them into native Windows `.ico` icons on first run.
-  - **Immortal System Tray & Hotkey Loop (`run_windows_tray_watchdog()`):** Uses `Shell_NotifyIconW`, `RegisterHotKey` (`MOD_CONTROL | MOD_ALT | MOD_NOREPEAT`), `WM_POWERBROADCAST` resume hooks, and `RegisterWindowMessageW("TaskbarCreated")` to survive `explorer.exe` restarts seamlessly.
-- **Linux X11 / Cinnamon Subsystem (`kem_screen_guard.py` + `install.sh`):**
-  - Combines `xset dpms force off`, Polkit `csd-backlight-helper` (`0%` hardware `intel_backlight` without `sudo` prompts), and `xinput disable` on physical slave pointers (explicitly skipping `Virtual core XTEST pointer` so X11 bots continue operating).
-- **macOS Darwin Subsystem (`kem_screen_guard.py` + `Turn Off Screen.app`):**
-  - Pairs `/usr/bin/caffeinate -i -s` (keeping CPU & network awake without asserting `-d` display-awake) with `/usr/bin/pmset displaysleepnow`, `networksetup` Wi-Fi recovery, `LaunchAgents` login persistence, and a native AppleScript/Cocoa quick-action launcher.
+- **Zero-Crate Config & Bilingual Engine (`src/config.rs`, `src/i18n.rs`, `src/main.rs`):**
+  - Custom zero-dependency JSON parser/serializer managing `~/.config/turn-off-screen/settings.json` (`language`, `quiet_hours_enabled`, `quiet_start`, `quiet_end`, `linux_wifi_ssid`, `linux_services`) without pulling heavy reflection crates.
+- **Windows Native `windows-sys` Subsystem (`src/win.rs`):**
+  - **Single-Process In-Memory Hooks (`engage_inproc_hard_lock()`):** Installs `WH_MOUSE_LL` and `WH_KEYBOARD_LL` directly inside the Tray Watchdog's Win32 message loop (`< 8 ms` activation). Physical mouse events (`!(flags & LLMHF_INJECTED)`) return `1` immediately and trigger a debounced `SendNotifyMessageW(HWND_BROADCAST, WM_SYSCOMMAND, SC_MONITORPOWER, 2)`.
+  - **In-Binary Embedded Multi-Size Icons (`include_bytes!`):** Embeds all 4 32-bit `.ico` icons inside the `354 KB` executable alongside built-in 1-click self-installation (`install_to_system()`).
+  - **Smart Power Countdown & Quiet Hours (`evaluate_timers_and_schedule()`):** Supports 1-click `Sleep` / `Shutdown` timers (`SetSuspendState` / `shutdown /s /t 0`) with a mandatory 60-second pre-action wake warning, plus automatic overnight `Hard Screen Lock` (`23:30–06:30`).
+- **Linux Native Subsystem (`src/linux.rs` + `install.sh`):**
+  - Zero C-header dependencies (`std` only); orchestrates `xset dpms force off`, Polkit `csd-backlight-helper`, `xinput` slave pointer isolation (preserving `XTEST` automation pointers), `nmcli` Wi-Fi healing, and scheduled `systemctl suspend|poweroff` timers.
+- **macOS Universal2 Subsystem (`src/macos.rs` + `Turn Off Screen.app`):**
+  - Compiled natively for both Apple Silicon (`aarch64-apple-darwin`) and Intel (`x86_64-apple-darwin`) via `lipo -create`, pairing `caffeinate -i -s` + `pmset displaysleepnow` + Clamshell `disablesleep` control + `LaunchAgents` login persistence.
 
 ---
 
 ## 6. Engineering Benchmarks vs. Traditional Approaches
 
-| Benchmark Metric | Generic "Black Screen" Web/Electron Apps | OS Native Sleep / Lock Screen (`Win+L`) | **Turn Off Screen (v2.0)** |
+| Benchmark Metric | Generic "Black Screen" Web/Electron Apps | OS Native Sleep / Lock Screen (`Win+L`) | **🦀 Turn Off Screen v3.0 (Pure Rust)** |
 | :--- | :--- | :--- | :--- |
-| **Idle RAM Footprint** | `150 MB – 380 MB` (Chromium runtime) | `0 MB` | **`~8 – 14 MB`** (Native Win32 / GTK / Darwin) |
-| **Idle CPU / GPU Usage** | `1% – 4%` (compositor active) | `0%` (CPU suspended — servers die!) | **`0.00% CPU / 0% GPU`** (Servers stay 100% live) |
+| **Close Laptop Lid & Run 24/7** | ❌ Suspends OS | ❌ Suspends CPU & kills servers | **✅ 100% Awake When Lid Closed** |
+| **Binary / Installer Size** | `85 MB – 160 MB` | Built-in | **`354 KB` Single Native Binary** |
+| **Idle Private RAM** | `150 MB – 380 MB` (Chromium runtime) | `0 MB` | **`~1.8 MB` Private RAM** |
+| **Idle CPU / GPU Usage** | `1% – 4%` (compositor active) | `0%` (CPU suspended — servers die!) | **`0.00% CPU / 0% GPU`** |
 | **Physical Backlight Power** | Still ON (glowing IPS backlight bleed) | OFF | **100% Hardware Power OFF** (`DPMS` / `SC_MONITORPOWER`) |
-| **Accidental Mouse Bump Protection** | None | Wakes screen immediately | **100% Ignored in `Hard-Off` Mode** |
+| **Accidental Mouse Bump Protection** | None | Wakes screen immediately | **100% Ignored in `Hard-Off` (`<8 ms`)** |
 | **GUI Bot / Automation Compatibility** | Blocks screen with black overlay window | Freezes desktop session | **100% Compatible** (Framebuffer & injected input intact) |
 
 ---

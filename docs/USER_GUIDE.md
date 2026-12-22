@@ -4,10 +4,10 @@
   <img src="./media/turn_off_screen_brand_banner.png" alt="Turn Off Screen — Cross-Platform Display Manager & 24/7 Server Guard" width="100%" />
   <br /><br />
   <p>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe"><img src="https://img.shields.io/badge/Windows_10%2F11-Download_Setup_.EXE-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Installer" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Installer.zip"><img src="https://img.shields.io/badge/macOS_(M1--M4_%26_Intel)-Download_.ZIP-111827?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Installer" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_2.0.0_all.deb"><img src="https://img.shields.io/badge/Linux_(Ubuntu%2FMint%2FDebian)-Download_.DEB-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Linux DEB Installer" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Linux-Installer.run"><img src="https://img.shields.io/badge/Linux_(Universal)-Download_.RUN-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux Universal Installer" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe"><img src="https://img.shields.io/badge/Windows_10%2F11-354_KB_Rust_Setup_.EXE-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Installer" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Universal.zip"><img src="https://img.shields.io/badge/macOS_(M1--M4_%26_Intel)-Universal2_.ZIP-111827?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Installer" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_3.0.0_amd64.deb"><img src="https://img.shields.io/badge/Linux_(Ubuntu%2FMint%2FDebian)-Download_.DEB-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Linux DEB Installer" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Linux-x64.run"><img src="https://img.shields.io/badge/Linux_(Universal)-Download_.RUN-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux Universal Installer" /></a>
   </p>
 </div>
 
@@ -40,8 +40,8 @@
 
 ---
 
-### 🍎 B. macOS (Apple Silicon M1/M2/M3/M4 & Intel Macs)
-1. Download **[`TurnOffScreen-macOS-Installer.zip`](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Installer.zip)** and double-click it in Finder to extract the `TurnOffScreen-macOS` folder.
+### 🍎 B. macOS (Apple Silicon M1/M2/M3/M4 & Intel Macs — Universal2 Native Rust)
+1. Download **[`TurnOffScreen-macOS-Universal.zip`](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Universal.zip)** and double-click it in Finder to extract the `TurnOffScreen-macOS` folder.
 2. Double-click **`Install-TurnOffScreen-macOS.command`** (or drag **`Turn Off Screen.app`** directly into `/Applications`).
 3. **Unlocking Apple Gatekeeper on First Launch (3 Easy Methods):**  
    If macOS displays *"Apple could not verify 'Turn Off Screen' is free of malware"*, unlock it once using any of these 3 methods:
@@ -59,14 +59,14 @@ Choose either the `.deb` package (for Debian/Ubuntu/Linux Mint) or the universal
 
 - **Option 1 — `.deb` Package (Ubuntu / Linux Mint / Debian / Pop!_OS / Zorin):**
   ```bash
-  sudo dpkg -i turn-off-screen_2.0.0_all.deb
+  sudo dpkg -i turn-off-screen_3.0.0_amd64.deb
   # Activate 24/7 user service & Cinnamon hotkeys for your desktop user:
   turn-off-screen-setup
   ```
-- **Option 2 — Universal `.run` Self-Extracting Installer (Any Linux Distro):**
+- **Option 2 — Universal `.run` Self-Extracting Native Binary (Any Linux Distro):**
   ```bash
-  chmod +x TurnOffScreen-Linux-Installer.run
-  ./TurnOffScreen-Linux-Installer.run
+  chmod +x TurnOffScreen-Linux-x64.run
+  ./TurnOffScreen-Linux-x64.run
   ```
 
 ---
@@ -134,8 +134,17 @@ turn-off-screen lang vi
 # Enable or disable automatic launch at OS login (Windows & macOS)
 turn-off-screen startup on
 turn-off-screen startup off
+
+# Schedule Screen Off Now + Auto Sleep or Shutdown in N minutes (60s safety alert included)
+turn-off-screen timer sleep 30
+turn-off-screen timer shutdown 60
+turn-off-screen timer cancel
+
+# Toggle Auto Night-Lock schedule (default 23:30 -> 06:30 in ~/.config/turn-off-screen/settings.json)
+turn-off-screen quiet-hours on
+turn-off-screen quiet-hours off
 ```
-*(On Windows, substitute `turn-off-screen` with `"%LOCALAPPDATA%\Programs\TurnOffScreen\TurnOffScreen.exe"` or `python kem_screen_guard.py`.)*
+*(On Windows, substitute `turn-off-screen` with `"%LOCALAPPDATA%\Programs\TurnOffScreen\TurnOffScreen.exe"`.)*
 
 ---
 

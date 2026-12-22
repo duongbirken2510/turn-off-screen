@@ -1,10 +1,5 @@
-__pycache__/
-*.py[cod]
-*$py.class
+/target/
+/releases/
 .env
 *.log
 .DS_Store
-build/
-dist/
-*.spec
-releases/
