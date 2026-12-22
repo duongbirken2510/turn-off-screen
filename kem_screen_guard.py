@@ -879,7 +879,7 @@ def show_status() -> None:
 def run_macos_interactive_dialog() -> None:
     """Present native macOS Cocoa Quick-Action dialog when launched from Turn Off Screen.app."""
     script = """
-    set choiceList to {"🌙 Soft Screen Off (Move mouse to wake)", "🔒 Hard Screen Lock (Continuous off)", "☀️ Wake / Unlock Screen Now", "📊 Check System & Network Status", "🚀 Toggle Launch at macOS Login", "🌐 Switch Language (EN / VI)"}
+    set choiceList to {"🌙 Soft Screen Off (Move mouse to wake)", "🔒 Hard Screen Lock (Continuous off)", "☀️ Wake / Unlock Screen Now", "💻 Enable Clamshell Lid-Close No-Sleep (Admin)", "🔓 Restore Default macOS Lid-Close Sleep", "📊 Check System & Network Status", "🚀 Toggle Launch at macOS Login", "🌐 Switch Language (EN / VI)"}
     set picked to choose from list choiceList with title "Turn Off Screen — 24/7 Server Guard" with prompt "Choose an action (CPU & network remain active 24/7):" default items {"🌙 Soft Screen Off (Move mouse to wake)"}
     if picked is false then return ""
     return item 1 of picked
@@ -893,6 +893,20 @@ def run_macos_interactive_dialog() -> None:
         subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "hard-off"], start_new_session=True)
     elif "Wake" in out:
         wake_screen(show_notification=True)
+    elif "Enable Clamshell" in out:
+        run_cmd([
+            "/usr/bin/osascript",
+            "-e",
+            'do shell script "/usr/bin/pmset -a disablesleep 1" with administrator privileges',
+        ], timeout=60.0)
+        notify("💻 Clamshell Lid-Close Enabled", "MacBook will now stay awake 24/7 even when the lid is closed.")
+    elif "Restore Default macOS Lid" in out:
+        run_cmd([
+            "/usr/bin/osascript",
+            "-e",
+            'do shell script "/usr/bin/pmset -a disablesleep 0" with administrator privileges',
+        ], timeout=60.0)
+        notify("🔓 Default Lid-Close Restored", "Standard macOS lid-close sleep behavior has been restored.")
     elif "Check System" in out:
         show_status()
     elif "Toggle Launch" in out:

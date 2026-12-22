@@ -30,9 +30,10 @@
 
 ## 🌟 Overview
 
-**Turn Off Screen** is a lightweight, **zero-dependency** cross-platform display power manager and 24/7 laptop server guard built for **Windows 10/11**, **macOS (Apple Silicon & Intel)**, and **Linux (X11 / Cinnamon / Ubuntu / Debian)**.
+**Turn Off Screen** is a lightweight, **zero-dependency** cross-platform display power manager, **clamshell lid-close guard**, and 24/7 laptop server utility built for **Windows 10/11**, **macOS (Apple Silicon & Intel)**, and **Linux (X11 / Cinnamon / Ubuntu / Debian)**.
 
-Unlike generic "black wallpaper" utilities that keep OLED/IPS backlights glowing all night, or OS Lock/Sleep modes (`Win + L`) that freeze desktop sessions and terminate background servers, **Turn Off Screen** powers off the **physical display hardware (`0W`)** while keeping your **CPU, GPU, network tunnels, AI agents, and browser automation bots 100% awake 24/7**.
+- 💻 **Close Your Laptop Lid Without Sleeping (24/7 Clamshell Server Mode):** Close the physical laptop lid completely to save desk space and eliminate light at night — your Web servers, SSH sessions, Cloudflare tunnels, downloads, and AI agents keep running 24/7 without interruption.
+- 🔒 **Pitch-Black Hardware Display Off + Physical Mouse Lock:** Powers off the **physical display hardware (`0W`)** (unlike fake "black wallpaper" apps that burn OLED/IPS backlights) and optionally **ignores accidental mouse vibrations** overnight until you tap any keyboard key.
 
 <div align="center">
   <img src="./docs/media/feature_modes_showcase.png" alt="Turn Off Screen — Dual Display-Off Modes & Live 1-Click System Tray Controller" width="100%" />
@@ -83,10 +84,11 @@ Unlike generic "black wallpaper" utilities that keep OLED/IPS backlights glowing
 
 ## ⚡ Why Turn Off Screen? (Comparison)
 
-| Capability | "Black Screen" Web / Electron Apps | OS Sleep or Lock (`Win + L`) | **🛡️ Turn Off Screen** |
+| Capability | "Black Screen" Web / Electron Apps | OS Default Sleep / Lid-Close | **🛡️ Turn Off Screen** |
 | :--- | :---: | :---: | :---: |
+| **Close Laptop Lid & Keep Running 24/7** | ❌ Suspends OS when lid closes | ❌ Suspends CPU & kills network | ✅ **100% Awake When Lid Closed** |
 | **Physical Display Power** | ❌ Backlight stays ON (burns power & OLED) | ✅ 0W Hardware Off | ✅ **0W True Hardware Off** |
-| **24/7 Background Servers & Tunnels** | ✅ Running | ❌ Suspended / Disconnected | ✅ **100% Active 24/7** |
+| **24/7 Background Servers & Tunnels** | ✅ Running (only while lid open) | ❌ Suspended / Disconnected | ✅ **100% Active 24/7** |
 | **Accidental Mouse Vibration at Night** | ❌ Wakes / Moves cursor | ❌ Blinds room at 3:00 AM | ✅ **100% Ignored in `Hard-Off`** |
 | **GUI Browser / Desktop Automation Bots** | ❌ Blocked by black overlay window | ❌ Session frozen | ✅ **100% Unobstructed** |
 | **Idle RAM / CPU Footprint** | ❌ `180 – 350 MB` RAM · `1–3%` CPU | `0 MB` | ✅ **`~8 – 14 MB` RAM · `0.00%` CPU** |
