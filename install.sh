@@ -49,14 +49,16 @@ EOF
 systemctl --user daemon-reload || true
 systemctl --user enable --now kem-screen-guard.service || true
 
-# 2. Create 1-Click Desktop & App Menu Shortcuts
-cat > "$DESKTOP_DIR/kem-screen-soft-off.desktop" <<EOF
+# 2. Create 1 Single Clean Desktop Shortcut (and full App Menu entries)
+rm -f "$DESKTOP_DIR"/kem-screen-*.desktop
+
+cat > "$DESKTOP_DIR/turn-off-screen.desktop" <<EOF
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Turn Off Screen (Soft Mode)
-Name[vi]=Tắt Màn Hình (Chạm Chuột Sáng)
-Comment=Turn off display immediately while keeping laptop running (move mouse or press key to wake)
+Name=Turn Off Screen
+Name[vi]=Tắt Màn Hình
+Comment=Turn off display immediately while keeping laptop server running 24/7
 Exec=$BIN_PATH soft-off
 Icon=video-display
 Terminal=false
@@ -64,11 +66,15 @@ Categories=Utility;System;
 StartupNotify=false
 EOF
 
-cat > "$DESKTOP_DIR/kem-screen-hard-off.desktop" <<EOF
+chmod +x "$DESKTOP_DIR/turn-off-screen.desktop"
+cp -f "$DESKTOP_DIR/turn-off-screen.desktop" "$APPS_DIR/"
+gio set "$DESKTOP_DIR/turn-off-screen.desktop" metadata::trusted true 2>/dev/null || true
+
+cat > "$APPS_DIR/turn-off-screen-hard-off.desktop" <<EOF
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Hard Screen Lock (Press Key to Wake)
+Name=Turn Off Screen — Hard Lock (Press Key to Wake)
 Name[vi]=Khóa Tắt Cứng Màn Hình (Bấm Phím Mới Sáng)
 Comment=Turn off hardware backlight + lock mouse to prevent accidental wake-ups at night
 Exec=$BIN_PATH hard-off
@@ -77,26 +83,6 @@ Terminal=false
 Categories=Utility;System;
 StartupNotify=false
 EOF
-
-cat > "$DESKTOP_DIR/kem-screen-status.desktop" <<EOF
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Server & Power Guard Status
-Name[vi]=Trạng Thái Hệ Thống & Chống Ngủ
-Comment=Check background services, Wi-Fi status, and lid-close protection
-Exec=$BIN_PATH status
-Icon=security-high
-Terminal=false
-Categories=Utility;System;
-StartupNotify=false
-EOF
-
-for f in "$DESKTOP_DIR"/kem-screen-*.desktop; do
-    chmod +x "$f"
-    cp -f "$f" "$APPS_DIR/"
-    gio set "$f" metadata::trusted true 2>/dev/null || true
-done
 
 # 3. Configure Global Keyboard Shortcuts on Linux Mint Cinnamon (if gsettings present)
 if command -v gsettings >/dev/null 2>&1; then

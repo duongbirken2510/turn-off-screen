@@ -6,7 +6,7 @@
   <p>
     <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe"><img src="https://img.shields.io/badge/Windows_10%2F11-Download_Setup_.EXE_(354_KB)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows Installer" /></a>
     <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Universal.zip"><img src="https://img.shields.io/badge/macOS_(M1--M4_%26_Intel)-Universal2_.APP-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Universal" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_3.0.0_amd64.deb"><img src="https://img.shields.io/badge/Linux_(Ubuntu%2FMint%2FDebian)-Native_.DEB-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download Linux DEB" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_amd64.deb"><img src="https://img.shields.io/badge/Linux_(Ubuntu%2FMint%2FDebian)-Native_.DEB-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download Linux DEB" /></a>
     <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Linux-x64.run"><img src="https://img.shields.io/badge/Linux_(Universal)-Download_.RUN-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux RUN" /></a>
   </p>
   <p>
@@ -47,10 +47,10 @@
 
 | Operating System | Official Native Package | Quick Installation Notes |
 | :--- | :--- | :--- |
-| **💻 Windows 10 / 11 (x64 Setup)** | [**`TurnOffScreen-Setup-Windows-x64.exe`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe) | **`354 KB` Native Rust 1-Click Setup** — Installs Tray Guard, `Ctrl+Alt+O/K/S` hotkeys, Desktop/Start Menu shortcuts, Lid-Close Guard & Auto-Start. |
+| **💻 Windows 10 / 11 (x64 Setup)** | [**`TurnOffScreen-Setup-Windows-x64.exe`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe) | **`354 KB` Native Rust 1-Click Setup** — Installs Tray Guard, `Ctrl+Alt+O/K/S` hotkeys, **1 clean Desktop shortcut**, Lid-Close Guard & Auto-Start. |
 | **💻 Windows 10 / 11 (Portable)** | [**`TurnOffScreen-Portable-Windows-x64.exe`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Portable-Windows-x64.exe) | **`354 KB` Single-File Portable Binary** — Run directly from USB or any folder; zero external DLLs or files required. |
 | **🍎 macOS (M1–M4 & Intel)** | [**`TurnOffScreen-macOS-Universal.zip`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Universal.zip) | Native **Universal2 (`arm64` + `x86_64`)** `.app` bundle + 1-click **`Install-TurnOffScreen-macOS.command`**. |
-| **🐧 Linux (Ubuntu / Mint / Debian)** | [**`turn-off-screen_3.0.0_amd64.deb`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_3.0.0_amd64.deb) | Native `amd64` Debian package: `sudo dpkg -i turn-off-screen_3.0.0_amd64.deb && turn-off-screen-setup`. |
+| **🐧 Linux (Ubuntu / Mint / Debian)** | [**`turn-off-screen_amd64.deb`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_amd64.deb) | Native `amd64` Debian package: `sudo dpkg -i turn-off-screen_amd64.deb && turn-off-screen-setup`. |
 | **🐧 Linux (Universal Any Distro)** | [**`TurnOffScreen-Linux-x64.run`**](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Linux-x64.run) | Self-extracting native Rust binary installer: `chmod +x TurnOffScreen-Linux-x64.run && ./TurnOffScreen-Linux-x64.run`. |
 
 ---

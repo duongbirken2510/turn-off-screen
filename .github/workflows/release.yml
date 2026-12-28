@@ -89,7 +89,7 @@ jobs:
            Ultra-lightweight (<350KB) native display manager and 24/7 laptop server guard.
           EOF
 
-          dpkg-deb --build --root-owner-group pkg "dist/turn-off-screen_${VERSION}_amd64.deb"
+          dpkg-deb --build --root-owner-group pkg "dist/turn-off-screen_amd64.deb"
 
           # Build self-extracting Universal .RUN installer
           mkdir -p run_stage

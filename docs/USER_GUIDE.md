@@ -6,7 +6,7 @@
   <p>
     <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe"><img src="https://img.shields.io/badge/Windows_10%2F11-354_KB_Rust_Setup_.EXE-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Installer" /></a>
     <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Universal.zip"><img src="https://img.shields.io/badge/macOS_(M1--M4_%26_Intel)-Universal2_.ZIP-111827?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Installer" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_3.0.0_amd64.deb"><img src="https://img.shields.io/badge/Linux_(Ubuntu%2FMint%2FDebian)-Download_.DEB-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Linux DEB Installer" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_amd64.deb"><img src="https://img.shields.io/badge/Linux_(Ubuntu%2FMint%2FDebian)-Download_.DEB-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Linux DEB Installer" /></a>
     <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Linux-x64.run"><img src="https://img.shields.io/badge/Linux_(Universal)-Download_.RUN-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux Universal Installer" /></a>
   </p>
 </div>
@@ -36,7 +36,7 @@
 3. Within 3 seconds, the installer automatically:
    - Installs the standalone `TurnOffScreen.exe` binary to `%LOCALAPPDATA%\Programs\TurnOffScreen` (no administrator UAC lock-in).
    - Configures Windows Power Management so closing the laptop lid or turning off the screen never suspends your running apps.
-   - Creates 1-click shortcuts on your **Desktop** and **Start Menu**, enables **Launch at Windows Startup**, and starts the **emerald shield icon** in your bottom-right System Tray!
+   - Creates **1 clean `Turn Off Screen` shortcut** on your **Desktop** (plus full quick actions in the **Start Menu**), enables **Launch at Windows Startup**, and starts the **emerald shield icon** in your bottom-right System Tray!
 
 ---
 
@@ -59,7 +59,7 @@ Choose either the `.deb` package (for Debian/Ubuntu/Linux Mint) or the universal
 
 - **Option 1 — `.deb` Package (Ubuntu / Linux Mint / Debian / Pop!_OS / Zorin):**
   ```bash
-  sudo dpkg -i turn-off-screen_3.0.0_amd64.deb
+  sudo dpkg -i turn-off-screen_amd64.deb
   # Activate 24/7 user service & Cinnamon hotkeys for your desktop user:
   turn-off-screen-setup
   ```

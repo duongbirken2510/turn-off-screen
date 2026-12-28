@@ -1,35 +1,28 @@
-# 🦀 Turn Off Screen v3.0.0 — 100% Pure Rust Edition (`354 KB` · `~1.8 MB RAM` · Smart Power Timers)
+# 🦀 Turn Off Screen v3.0.1 — 100% Pure Rust Edition (`354 KB` · Clean 1-Icon Desktop UX)
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/duongbirken2510/turn-off-screen/main/docs/media/turn_off_screen_brand_banner.png" alt="Turn Off Screen v3.0 Pure Rust Banner" width="100%" />
+  <img src="https://raw.githubusercontent.com/duongbirken2510/turn-off-screen/main/docs/media/turn_off_screen_brand_banner.png" alt="Turn Off Screen Pure Rust Banner" width="100%" />
 </div>
 
 ## 📥 1-Click Official Native Installers (Zero Runtime Dependencies)
 
 - 💻 **Windows 10 / 11 (x64 Native 1-Click Setup — `354 KB`):**  
-  👉 **[`TurnOffScreen-Setup-Windows-x64.exe`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v3.0.0/TurnOffScreen-Setup-Windows-x64.exe)**
+  👉 **[`TurnOffScreen-Setup-Windows-x64.exe`](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe)**
 - 💻 **Windows 10 / 11 (x64 Single-File Portable — `354 KB`):**  
-  👉 **[`TurnOffScreen-Portable-Windows-x64.exe`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v3.0.0/TurnOffScreen-Portable-Windows-x64.exe)**
+  👉 **[`TurnOffScreen-Portable-Windows-x64.exe`](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Portable-Windows-x64.exe)**
 - 🍎 **macOS Universal2 (Apple Silicon M1–M4 + Intel `lipo` Native `.APP` Bundle):**  
-  👉 **[`TurnOffScreen-macOS-Universal.zip`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v3.0.0/TurnOffScreen-macOS-Universal.zip)**
+  👉 **[`TurnOffScreen-macOS-Universal.zip`](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Universal.zip)**
 - 🐧 **Linux — Debian / Ubuntu / Linux Mint / Pop!_OS (`amd64` Native `.deb`):**  
-  👉 **[`turn-off-screen_3.0.0_amd64.deb`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v3.0.0/turn-off-screen_3.0.0_amd64.deb)**
+  👉 **[`turn-off-screen_amd64.deb`](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_amd64.deb)**
 - 🐧 **Linux — Universal Self-Extracting Native Binary (`.run`):**  
-  👉 **[`TurnOffScreen-Linux-x64.run`](https://github.com/duongbirken2510/turn-off-screen/releases/download/v3.0.0/TurnOffScreen-Linux-x64.run)**
+  👉 **[`TurnOffScreen-Linux-x64.run`](https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Linux-x64.run)**
 
 ---
 
-## ✨ Highlights in v3.0.0 (Pure Rust Rewrite)
+## ✨ What's New in v3.0.1
 
-1. **🦀 Re-Engineered from Scratch in 100% Pure Rust (`src/`):**
-   - **20.5× Smaller Binary:** Shrunk from `7.26 MB` (PyInstaller) down to **`354 KB`** single native executable with all 4 multi-size `.ico` icons embedded in-binary (`0` external DLLs, `0` `%TEMP%\_MEI` extraction, `0` Antivirus false-positives).
-   - **7× Lower Memory & 21× Faster Response:** Consumes just **`~1.8 MB` Private RAM** (`0.00%` idle CPU) and engages `WH_MOUSE_LL` / `WH_KEYBOARD_LL` in-process within **`< 8 ms`**.
-2. **⏱️ New Smart Sleep / Shutdown Timers (`30m · 1h · 2h · 4h`) + 60s Safety Warning:**
-   - Dedicated `⏱️ Screen Off + Power Timer` submenu in the System Tray (plus `turn-off-screen timer sleep|shutdown <min>` CLI) powers down the screen immediately and schedules a clean OS Sleep or Shutdown, waking the display **60 seconds prior** with a 1-click cancel alert.
-3. **🛡️ New Auto Night-Lock Schedule (`Quiet Hours 23:30 – 06:30`):**
-   - Optional 1-click schedule automatically locks out overnight mouse vibrations at `23:30` while keeping 24/7 servers awake, and restores mouse pointers at `06:30`.
-4. **💻 Enhanced 24/7 Clamshell Lid-Close Mode Across Windows, macOS & Linux:**
-   - Close your laptop lid completely while keeping background servers, tunnels, and bots running 24/7.
+- **✨ Minimalist Single-Icon Desktop UX:** Installer now places **only 1 clean `Turn Off Screen` shortcut** on the Desktop (automatically removing any older duplicate shortcuts on upgrade). Double-clicking the Desktop icon ensures the 24/7 System Tray Guard is active and immediately turns off the screen, while `Hard Screen Lock`, `Power Timers`, `Auto Night-Lock`, and `Uninstall` stay neatly organized inside the System Tray menu and Start Menu!
+- **🦀 100% Pure Rust Core (`354 KB` · `~1.8 MB RAM` · `<8 ms` Hook):** Zero runtime dependencies, 24/7 Clamshell Lid-Close Guard, `WH_MOUSE_LL`/`WH_KEYBOARD_LL` Night Lock, Smart `Sleep`/`Shutdown` Timers with 60s safety wake alerts, and Auto Night-Lock (`23:30–06:30`).
 
 ---
 

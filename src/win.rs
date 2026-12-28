@@ -1274,12 +1274,12 @@ pub fn install_dirs() -> PathBuf {
 
 pub fn install_to_system(silent: bool, spawn_tray_after: bool) {
     if !silent {
-        let prompt = "Install Turn Off Screen v3.0.0 (Pure Rust Edition)?\n\n• Ultra-lightweight (<350 KB, ~2 MB RAM, 0% CPU)\n• Close Laptop Lid Without Sleeping (24/7 Clamshell Guard)\n• Hard Mouse Night-Lock & Smart Power Timers\n• Desktop / Start Menu Shortcuts & Global Hotkeys (Ctrl+Alt+O / K / S)";
+        let prompt = "Install Turn Off Screen v3.0.1 (Pure Rust Edition)?\n\n• Ultra-lightweight (<355 KB, ~1.8 MB RAM, 0% CPU)\n• 1 Clean Desktop Shortcut + System Tray Guard\n• Close Laptop Lid Without Sleeping (24/7 Clamshell Guard)\n• Hard Mouse Night-Lock & Smart Power Timers (Ctrl+Alt+O / K / S)";
         let ans = unsafe {
             MessageBoxW(
                 null_mut(),
                 wide_null(prompt).as_ptr(),
-                wide_null("Turn Off Screen v3.0.0 — 1-Click Native Setup").as_ptr(),
+                wide_null("Turn Off Screen v3.0.1 — 1-Click Native Setup").as_ptr(),
                 MB_YESNO | MB_ICONQUESTION,
             )
         };
@@ -1310,7 +1310,7 @@ pub fn install_to_system(silent: bool, spawn_tray_after: bool) {
         let _ = fs::copy(&cur_exe, &uninst_exe);
     }
 
-    let (p_ok, _, p_soft, p_hard) = ensure_embedded_icons(&target_dir);
+    let (p_ok, _, _p_soft, p_hard) = ensure_embedded_icons(&target_dir);
     configure_powercfg_lid(true);
 
     // Register HKCU Run pointing to installed TurnOffScreen.exe
@@ -1337,23 +1337,37 @@ pub fn install_to_system(silent: bool, spawn_tray_after: bool) {
          $desk = [Environment]::GetFolderPath('Desktop'); \
          $sm = Join-Path ([Environment]::GetFolderPath('Programs')) 'Turn Off Screen'; \
          New-Item -ItemType Directory -Force -Path $sm | Out-Null; \
-         $items = @( \
-           @{{N='Turn Off Screen (Soft Mode).lnk';A='soft-off';I='{}'}}, \
-           @{{N='Hard Screen Lock (Press Key to Wake).lnk';A='hard-off';I='{}'}}, \
-           @{{N='Turn Off Screen 24-7 Tray Guard.lnk';A='watchdog';I='{}'}} \
+         foreach ($old in @('Turn Off Screen (Soft Mode).lnk','Hard Screen Lock (Press Key to Wake).lnk','Turn Off Screen 24-7 Tray Guard.lnk')) {{ \
+           Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $desk $old) \
+         }}; \
+         $dlnk = $ws.CreateShortcut((Join-Path $desk 'Turn Off Screen.lnk')); \
+         $dlnk.TargetPath = '{}'; \
+         $dlnk.Arguments = ''; \
+         $dlnk.WorkingDirectory = '{}'; \
+         $dlnk.IconLocation = '{}'; \
+         $dlnk.Save(); \
+         $smItems = @( \
+           @{{N='Turn Off Screen.lnk';A='';I='{}';T='{}'}}, \
+           @{{N='Hard Screen Lock (Press Key to Wake).lnk';A='hard-off';I='{}';T='{}'}}, \
+           @{{N='Uninstall Turn Off Screen.lnk';A='--uninstall';I='{}';T='{}'}} \
          ); \
-         foreach ($it in $items) {{ foreach ($d in @($desk, $sm)) {{ \
-           $s = $ws.CreateShortcut((Join-Path $d $it.N)); \
-           $s.TargetPath = '{}'; \
+         foreach ($it in $smItems) {{ \
+           $s = $ws.CreateShortcut((Join-Path $sm $it.N)); \
+           $s.TargetPath = $it.T; \
            $s.Arguments = $it.A; \
            $s.WorkingDirectory = '{}'; \
            $s.IconLocation = $it.I; \
            $s.Save() \
-         }} }}",
-        p_soft.display(),
-        p_hard.display(),
+         }}",
+        target_exe.display(),
+        target_dir.display(),
+        p_ok.display(),
         p_ok.display(),
         target_exe.display(),
+        p_hard.display(),
+        target_exe.display(),
+        p_ok.display(),
+        uninst_exe.display(),
         target_dir.display()
     );
     let _ = run_hidden(
@@ -1372,7 +1386,7 @@ pub fn install_to_system(silent: bool, spawn_tray_after: bool) {
     }
 
     if !silent {
-        let done_msg = "Turn Off Screen v3.0.0 (Pure Rust) is installed and active!\n\n• Emerald Shield Icon: Running in System Tray (~2 MB RAM)\n• Close Laptop Lid: Laptop keeps running 24/7\n• Ctrl + Alt + O : Soft Screen Off\n• Ctrl + Alt + K : Hard Screen Lock (Mouse Ignored)\n• Ctrl + Alt + S : System & Network Status";
+        let done_msg = "Turn Off Screen v3.0.1 (Pure Rust) is installed and active!\n\n• Desktop Shortcut: Turn Off Screen (1-Click Screen Off & Tray Guard)\n• System Tray Icon: Emerald Shield running in bottom-right tray\n• Close Laptop Lid: Laptop keeps running 24/7\n• Ctrl + Alt + O : Soft Screen Off\n• Ctrl + Alt + K : Hard Screen Lock (Mouse Ignored)\n• Ctrl + Alt + S : System & Network Status";
         unsafe {
             MessageBoxW(
                 null_mut(),
@@ -1446,14 +1460,13 @@ pub fn handle_default_no_arg_launch() {
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
                 .spawn();
-            thread::sleep(Duration::from_millis(450));
-            notify(
-                "🛡️ Turn Off Screen v3.0 Active",
-                "Pure Rust Tray Guard & Global Hotkeys (Ctrl+Alt+O / K / S) are now running.",
-                "normal",
-            );
+            for _ in 0..20 {
+                if !find_tray_hwnd().is_null() {
+                    break;
+                }
+                thread::sleep(Duration::from_millis(40));
+            }
         }
-    } else {
-        soft_screen_off();
     }
+    soft_screen_off();
 }

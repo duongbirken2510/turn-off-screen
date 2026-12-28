@@ -6,7 +6,7 @@
   <p>
     <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-Setup-Windows-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-354_KB_Rust_Setup_.EXE-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows Installer" /></a>
     <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/TurnOffScreen-macOS-Universal.zip"><img src="https://img.shields.io/badge/Download_for_macOS-Universal2_.APP_.ZIP-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Installer" /></a>
-    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_3.0.0_amd64.deb"><img src="https://img.shields.io/badge/Download_for_Linux-Native_.DEB_%26_.RUN-E95420?style=for-the-badge&logo=linux&logoColor=white" alt="Download Linux Installer" /></a>
+    <a href="https://github.com/duongbirken2510/turn-off-screen/releases/latest/download/turn-off-screen_amd64.deb"><img src="https://img.shields.io/badge/Download_for_Linux-Native_.DEB_%26_.RUN-E95420?style=for-the-badge&logo=linux&logoColor=white" alt="Download Linux Installer" /></a>
   </p>
 </div>
 
